@@ -8,9 +8,7 @@
   </head>
   <body>
     <div class="slideshow">
-      <div class="slide slide1"></div>
-      <div class="slide slide2"></div>
-      
+      <div class="slide slide1"></div>      
     </div>
     
     <div id="content" style="width: min(400px, 90%); height: 85vh"> 
@@ -21,7 +19,7 @@
         <iframe
           id="reel"
           width="100%"
-          height="350px"
+          height="460px"
           frameborder="no"
           scrolling="no" 
           background-color="gray"
@@ -29,42 +27,15 @@
         </iframe>
       </div>
       <div>
-        <p><a target="_self" href="https://ivanovskymusic.com/playlist">More Music</a></p>
-        <br>
-        <p><a href="mailto: ivanovskymusic@gmail.com">ivanovskymusic@gmail.com</a></p>
-        <button class="prev">&#10094;</button>
-        <button class="next">&#10095;</button>        
+        <p><a href="mailto: ivanovskymusic@gmail.com">ivanovskymusic@gmail.com</a></p>      
       </div>
     </div>
     <script>
-    const slides = document.querySelectorAll(".slide");
-    let currentSlide = 0;
-
-    const showSlide = (index) => {
-      slides.forEach((slide, i) => {
-        slide.classList.toggle("active", i === index);
-      });
-    };
-
-    document.querySelector(".prev").addEventListener("click", () => {
-      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-      showSlide(currentSlide);
-    });
-
-    document.querySelector(".next").addEventListener("click", () => {
-      currentSlide = (currentSlide + 1) % slides.length;
-      showSlide(currentSlide);
-    });
-
     const iframe = document.getElementById("reel");
     const content = document.getElementById("content")
     iframe.addEventListener("load", () => {
       content.style.opacity = 1; // fade in
-      
     }, 200); 
-
-    showSlide(currentSlide);
-
   </script>
   </body>
 </html>
